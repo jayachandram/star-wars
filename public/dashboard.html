@@ -1,18 +1,21 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Star Wars API — Dashboard</title>
-  <meta name="description" content="Manage Star Wars API data — People, Planets, Films, Starships, Vehicles, Species." />
+  <meta name="description"
+    content="Manage Star Wars API data — People, Planets, Films, Starships, Vehicles, Species." />
   <link rel="stylesheet" href="/css/style.css" />
 </head>
+
 <body class="dashboard-page">
 
   <!-- ── Top Navigation Bar ─────────────────────────────────────────────── -->
   <nav class="navbar">
     <div class="navbar-brand">
-      <span class="star-icon">⭐</span>
+      <span class="star-icon"></span>
       Star Wars API
     </div>
     <div class="navbar-right">
@@ -24,10 +27,17 @@
   <!-- ── Main Content ───────────────────────────────────────────────────── -->
   <main class="dashboard-main">
 
-    <!-- ── Controls Bar ─────────────────────────────────────────────────── -->
-    <div class="controls-bar">
-      <!-- Resource Selector -->
-      <div class="control-group">
+    <section class="dashboard-hero">
+      <div>
+        <p class="eyebrow">Galaxy Management</p>
+        <h1>Explore and manage your Star Wars universe.</h1>
+        <p class="hero-copy">Choose a resource, search records, and update your collections with a smooth, modern
+          interface.</p>
+      </div>
+    </section>
+
+    <section class="action-panel">
+      <div class="panel-item panel-select">
         <label for="resource-select">Resource</label>
         <select id="resource-select">
           <option value="people">People</option>
@@ -39,37 +49,34 @@
         </select>
       </div>
 
-      <!-- Search Input -->
-      <div class="control-group">
+      <div class="panel-item panel-search">
         <label for="search-input">Search</label>
-        <input
-          type="text"
-          id="search-input"
-          placeholder="Search by name/title..."
-        />
+        <input type="text" id="search-input" placeholder="Search by name or title..." />
       </div>
 
-      <!-- Load Button -->
-      <div class="control-group control-group-btn">
+      <div class="panel-item panel-buttons">
         <button id="load-btn" class="btn btn-primary">Load Data</button>
         <button id="add-btn" class="btn btn-success">+ Add New</button>
       </div>
-    </div>
+    </section>
 
-    <!-- ── Alert Messages ────────────────────────────────────────────────── -->
     <div id="dashboard-alert" class="alert" style="display:none;"></div>
 
-    <!-- ── Data Table ────────────────────────────────────────────────────── -->
-    <div class="table-wrapper">
-      <div id="table-loading" class="loading-msg" style="display:none;">Loading...</div>
-      <div id="table-empty" class="empty-msg" style="display:none;">No records found. Try adding some!</div>
-      <table id="data-table" style="display:none;">
-        <thead id="table-head"></thead>
-        <tbody id="table-body"></tbody>
-      </table>
+    <div class="table-card">
+      <div class="table-card-header">
+        <h2>Data Browser</h2>
+        <p>Select a resource and load records from your database.</p>
+      </div>
+      <div class="table-wrapper">
+        <div id="table-loading" class="loading-msg" style="display:none;">Loading...</div>
+        <div id="table-empty" class="empty-msg" style="display:none;">No records found. Try adding some!</div>
+        <table id="data-table" style="display:none;">
+          <thead id="table-head"></thead>
+          <tbody id="table-body"></tbody>
+        </table>
+      </div>
     </div>
 
-    <!-- ── Pagination ─────────────────────────────────────────────────────── -->
     <div id="pagination" class="pagination" style="display:none;">
       <button id="prev-btn" class="btn btn-outline btn-sm">← Prev</button>
       <span id="page-info" class="page-info"></span>
@@ -117,4 +124,5 @@
 
   <script src="/js/dashboard.js"></script>
 </body>
+
 </html>

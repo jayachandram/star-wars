@@ -2,6 +2,7 @@ const express = require('express');
 const { body, validationResult } = require('express-validator');
 const Starship = require('../models/Starship');
 const { protect } = require('../middleware/auth');
+const { appendExcelRow, sendResendEmail } = require('../utils/notify');
 
 const router = express.Router();
 
@@ -70,6 +71,14 @@ router.post('/', protect, starshipValidation, async (req, res, next) => {
       return res.status(400).json({ success: false, errors: errors.array() });
     }
     const starship = await Starship.create(req.body);
+
+    try {
+      await sendResendEmail('Starship', starship);
+      await appendExcelRow('Starship', starship);
+    } catch (notifyErr) {
+      console.error('Notification failed for new starship:', notifyErr);
+    }
+
     res.status(201).json({ success: true, message: 'Starship created successfully', data: starship });
   } catch (err) {
     next(err);

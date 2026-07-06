@@ -2,6 +2,7 @@ const express = require('express');
 const { body, validationResult } = require('express-validator');
 const Film = require('../models/Film');
 const { protect } = require('../middleware/auth');
+const { appendExcelRow, sendResendEmail } = require('../utils/notify');
 
 const router = express.Router();
 
@@ -73,6 +74,14 @@ router.post('/', protect, filmValidation, async (req, res, next) => {
       return res.status(400).json({ success: false, errors: errors.array() });
     }
     const film = await Film.create(req.body);
+
+    try {
+      await sendResendEmail('Film', film);
+      await appendExcelRow('Film', film);
+    } catch (notifyErr) {
+      console.error('Notification failed for new film:', notifyErr);
+    }
+
     res.status(201).json({ success: true, message: 'Film created successfully', data: film });
   } catch (err) {
     next(err);

@@ -1,0 +1,41 @@
+services:
+  - type: web
+    name: star-wars-api
+    env: node
+    plan: free
+    region: oregon
+    buildCommand: npm install
+    startCommand: npm start
+    envVars:
+      - key: PORT
+        value: 5000
+      - key: MONGO_URI
+        from: MONGO_URI
+      - key: JWT_SECRET
+        from: JWT_SECRET
+      - key: JWT_EXPIRES_IN
+        from: JWT_EXPIRES_IN
+      - key: ADMIN_USERNAME
+        from: ADMIN_USERNAME
+      - key: ADMIN_PASSWORD
+        from: ADMIN_PASSWORD
+      - key: RESEND_API_KEY
+        from: RESEND_API_KEY
+      - key: RESEND_FROM_EMAIL
+        from: RESEND_FROM_EMAIL
+      - key: RESEND_TO_EMAIL
+        from: RESEND_TO_EMAIL
+      - key: ONEDRIVE_SHARE_URL
+        from: ONEDRIVE_SHARE_URL
+      - key: ONEDRIVE_ITEM_ID
+        from: ONEDRIVE_ITEM_ID
+      - key: MS_GRAPH_ACCESS_TOKEN
+        from: MS_GRAPH_ACCESS_TOKEN
+      - key: MS_GRAPH_CLIENT_ID
+        from: MS_GRAPH_CLIENT_ID
+      - key: MS_GRAPH_CLIENT_SECRET
+        from: MS_GRAPH_CLIENT_SECRET
+      - key: MS_GRAPH_TENANT_ID
+        from: MS_GRAPH_TENANT_ID
+      - key: ONEDRIVE_EXCEL_SHEET_NAME
+        from: ONEDRIVE_EXCEL_SHEET_NAME

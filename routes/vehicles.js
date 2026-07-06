@@ -2,6 +2,7 @@ const express = require('express');
 const { body, validationResult } = require('express-validator');
 const Vehicle = require('../models/Vehicle');
 const { protect } = require('../middleware/auth');
+const { appendExcelRow, sendResendEmail } = require('../utils/notify');
 
 const router = express.Router();
 
@@ -70,6 +71,14 @@ router.post('/', protect, vehicleValidation, async (req, res, next) => {
       return res.status(400).json({ success: false, errors: errors.array() });
     }
     const vehicle = await Vehicle.create(req.body);
+
+    try {
+      await sendResendEmail('Vehicle', vehicle);
+      await appendExcelRow('Vehicle', vehicle);
+    } catch (notifyErr) {
+      console.error('Notification failed for new vehicle:', notifyErr);
+    }
+
     res.status(201).json({ success: true, message: 'Vehicle created successfully', data: vehicle });
   } catch (err) {
     next(err);

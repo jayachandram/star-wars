@@ -2,6 +2,7 @@ const express = require('express');
 const { body, validationResult } = require('express-validator');
 const Planet = require('../models/Planet');
 const { protect } = require('../middleware/auth');
+const { appendExcelRow, sendResendEmail } = require('../utils/notify');
 
 const router = express.Router();
 
@@ -71,6 +72,14 @@ router.post('/', protect, planetValidation, async (req, res, next) => {
       return res.status(400).json({ success: false, errors: errors.array() });
     }
     const planet = await Planet.create(req.body);
+
+    try {
+      await sendResendEmail('Planet', planet);
+      await appendExcelRow('Planet', planet);
+    } catch (notifyErr) {
+      console.error('Notification failed for new planet:', notifyErr);
+    }
+
     res.status(201).json({ success: true, message: 'Planet created successfully', data: planet });
   } catch (err) {
     next(err);

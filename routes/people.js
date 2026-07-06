@@ -2,6 +2,7 @@ const express = require('express');
 const { body, validationResult } = require('express-validator');
 const People = require('../models/People');
 const { protect } = require('../middleware/auth');
+const { appendExcelRow, sendResendEmail } = require('../utils/notify');
 
 const router = express.Router();
 
@@ -106,6 +107,13 @@ router.post('/', protect, peopleValidation, async (req, res, next) => {
 
     // Create new record in the database
     const person = await People.create(req.body);
+
+    try {
+      await sendResendEmail('Person', person);
+      await appendExcelRow('Person', person);
+    } catch (notifyErr) {
+      console.error('Notification failed for new person:', notifyErr);
+    }
 
     res.status(201).json({
       success: true,
