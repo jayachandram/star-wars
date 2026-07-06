@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Star Wars API — Login</title>
+  <meta name="description" content="Login to the Star Wars API Clone dashboard to manage characters, planets, films and more." />
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body class="login-page">
+
+  <div class="login-container">
+    <!-- Header -->
+    <div class="login-header">
+      <div class="star-icon">⭐</div>
+      <h1>Star Wars API</h1>
+      <p>Sign in to access the dashboard</p>
+    </div>
+
+    <!-- Error Message (hidden by default) -->
+    <div id="login-error" class="alert alert-error" style="display:none;"></div>
+
+    <!-- Login Form -->
+    <form id="login-form" class="login-form">
+      <div class="form-group">
+        <label for="username">Username</label>
+        <input
+          type="text"
+          id="username"
+          name="username"
+          placeholder="Enter username"
+          required
+          autocomplete="username"
+        />
+      </div>
+
+      <div class="form-group">
+        <label for="password">Password</label>
+        <input
+          type="password"
+          id="password"
+          name="password"
+          placeholder="Enter password"
+          required
+          autocomplete="current-password"
+        />
+      </div>
+
+      <button type="submit" id="login-btn" class="btn btn-primary btn-full">
+        Login
+      </button>
+    </form>
+
+    <!-- Hint -->
+    <div class="login-hint">
+      <p>Default credentials: <strong>admin</strong> / <strong>password</strong></p>
+    </div>
+  </div>
+
+  <script src="/js/auth.js"></script>
+</body>
+</html>
